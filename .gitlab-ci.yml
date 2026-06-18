@@ -1,4 +1,11 @@
-# CI: run backend unit tests on every push/MR.
+# CI: run backend unit tests. workflow guard prevents duplicate branch+MR pipelines.
+workflow:
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+    - if: '$CI_COMMIT_BRANCH && $CI_OPEN_MERGE_REQUESTS'
+      when: never
+    - if: '$CI_COMMIT_BRANCH'
+
 stages: [test]
 
 backend-tests:
@@ -9,6 +16,3 @@ backend-tests:
     - pip install --no-cache-dir -r requirements.txt pytest
   script:
     - pytest -q
-  rules:
-    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
-    - if: '$CI_COMMIT_BRANCH'
