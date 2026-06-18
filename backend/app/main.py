@@ -5,7 +5,7 @@ No external API keys required to run the core loop.
 """
 from fastapi import FastAPI
 
-from app.routers import health, voice, inventory, invoices
+from app.routers import health, voice, inventory, invoices, payments
 
 app = FastAPI(
     title="VoiceGST AI",
@@ -17,6 +17,7 @@ app.include_router(health.router)
 app.include_router(voice.router, prefix="/v1/voice", tags=["voice"])
 app.include_router(inventory.router, prefix="/v1/inventory", tags=["inventory"])
 app.include_router(invoices.router, prefix="/v1/invoices", tags=["invoices"])
+app.include_router(payments.router, prefix="/v1/payments", tags=["payments"])
 
 
 @app.get("/")

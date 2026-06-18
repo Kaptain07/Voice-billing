@@ -1,0 +1,14 @@
+# CI: run backend unit tests on every push/MR.
+stages: [test]
+
+backend-tests:
+  stage: test
+  image: python:3.11-slim
+  before_script:
+    - cd backend
+    - pip install --no-cache-dir -r requirements.txt pytest
+  script:
+    - pytest -q
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+    - if: '$CI_COMMIT_BRANCH'
