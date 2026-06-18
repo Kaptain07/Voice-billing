@@ -1,0 +1,37 @@
+# Local dev stack — the "infra to test" (implementguide.md Appendix A).
+# Run: docker compose up --build   then open http://localhost:8000/docs
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: voicegst
+      POSTGRES_PASSWORD: voicegst
+      POSTGRES_DB: voicegst
+    ports: ["5432:5432"]
+    volumes: ["pgdata:/var/lib/postgresql/data"]
+
+  redis:
+    image: redis:7-alpine
+    ports: ["6379:6379"]
+
+  minio:
+    image: minio/minio:latest
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: minio
+      MINIO_ROOT_PASSWORD: minio123
+    ports: ["9000:9000", "9001:9001"]
+    volumes: ["miniodata:/data"]
+
+  backend:
+    build: ../backend
+    environment:
+      DATABASE_URL: postgresql://voicegst:voicegst@db:5432/voicegst
+      REDIS_URL: redis://redis:6379/0
+      S3_ENDPOINT: http://minio:9000
+    ports: ["8000:8000"]
+    depends_on: [db, redis, minio]
+
+volumes:
+  pgdata:
+  miniodata:
