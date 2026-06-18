@@ -1,0 +1,1692 @@
+This is my complete idea 
+
+RUNNER UP: Idea #2 — Voice-First Billing App (Regional Languages)The "Wow" Factor (Extreme): You post a video saying, "I got tired of complex accounting software, so I built a Python app where you talk to it in Hindi/Tamil, and it generates a professional invoice instantly."The Rockstar Execution: Use Python to connect a free speech-to-text API to a clean dashboard. A shopkeeper says, "Ek kilo aata aur do sabun cash pe" (One kg flour and two soaps on cash). Your Python backend parses the words, matches it to an inventory database, calculates the CGST/SGST, and pops open a downloadable PDF invoice on a beautiful web dashboard. This will go viral on LinkedIn instantly because it blends cutting-edge AI with deep local utility.
+
+
+thisis my idea for the lastest product . i am going to use antigarvity list all md and skills.sh files required s tthat it cabn be implemted beautifullu
+
+For a project like this, don't just build the app—build it like a startup-ready showcase. If you're using Antigravity as your AI coding workflow, structure the project so every feature has its own specification (.md) and implementation skill (skills.sh).
+
+Recommended Project Structure
+voice-billing-ai/
+│
+├── docs/
+│   ├── PRD.md
+│   ├── ARCHITECTURE.md
+│   ├── USER_FLOW.md
+│   ├── DATABASE_SCHEMA.md
+│   ├── API_SPEC.md
+│   ├── GST_ENGINE.md
+│   ├── SPEECH_PIPELINE.md
+│   ├── PDF_ENGINE.md
+│   ├── LINKEDIN_DEMO.md
+│   ├── DEPLOYMENT.md
+│   └── ROADMAP.md
+│
+├── skills/
+│   ├── setup_project.sh
+│   ├── build_frontend.sh
+│   ├── build_backend.sh
+│   ├── build_speech_module.sh
+│   ├── build_invoice_parser.sh
+│   ├── build_inventory_engine.sh
+│   ├── build_gst_engine.sh
+│   ├── build_pdf_generator.sh
+│   ├── build_multilingual_support.sh
+│   ├── build_auth_system.sh
+│   ├── build_analytics.sh
+│   ├── build_demo_data.sh
+│   ├── dockerize.sh
+│   └── deploy.sh
+│
+├── backend/
+├── frontend/
+├── database/
+└── assets/
+Essential Markdown Files
+1. PRD.md
+
+Defines the entire product.
+
+# Voice Billing AI
+
+## Problem
+Small shopkeepers struggle with complex billing software.
+
+## Solution
+Generate GST-compliant invoices through voice commands.
+
+## Users
+- Kirana Stores
+- Medical Stores
+- Small Retail Shops
+- Regional Businesses
+
+## Core Features
+- Hindi voice billing
+- Tamil voice billing
+- Inventory lookup
+- GST calculation
+- PDF invoices
+- WhatsApp sharing
+
+## Success Metrics
+- Invoice generation < 10 seconds
+- Speech accuracy > 90%
+2. ARCHITECTURE.md
+Frontend:
+- Next.js
+- Tailwind
+- Shadcn UI
+
+Backend:
+- FastAPI
+
+Database:
+- PostgreSQL
+
+AI Layer:
+- Whisper
+- IndicTrans
+- Llama 3
+
+Storage:
+- AWS S3
+
+PDF:
+- ReportLab
+
+Deployment:
+- Docker
+- Railway
+3. DATABASE_SCHEMA.md
+Tables:
+
+Users
+Shops
+Inventory
+Invoices
+InvoiceItems
+GSTRates
+Languages
+VoiceLogs
+4. SPEECH_PIPELINE.md
+Voice Input
+
+↓
+Whisper STT
+
+↓
+Language Detection
+
+↓
+Intent Extraction
+
+↓
+Item Matching
+
+↓
+GST Calculation
+
+↓
+Invoice Generation
+
+↓
+PDF Download
+5. GST_ENGINE.md
+Features
+
+- CGST
+- SGST
+- IGST
+- GST slabs
+
+Rules
+
+5%
+12%
+18%
+28%
+
+Invoice validation
+Tax breakdown
+6. API_SPEC.md
+POST /speech/transcribe
+
+POST /invoice/create
+
+GET /invoice/{id}
+
+GET /inventory
+
+POST /inventory/add
+
+POST /auth/login
+7. PDF_ENGINE.md
+Invoice Template
+
+Header
+Customer
+Items
+GST Breakdown
+Total
+QR Code
+Signature
+8. LINKEDIN_DEMO.md
+
+This is critical.
+
+Demo Script
+
+1. Open dashboard
+2. Click microphone
+3. Speak in Hindi
+
+"Ek kilo aata aur do sabun cash pe"
+
+4. Invoice appears instantly
+5. Download PDF
+6. Show GST breakdown
+7. Share results
+
+Video Length:
+45-60 seconds
+Essential skills.sh Files
+setup_project.sh
+Create FastAPI backend
+Create Next.js frontend
+Configure PostgreSQL
+Setup Docker
+Install dependencies
+build_speech_module.sh
+Tasks:
+
+1. Integrate Whisper
+2. Add Hindi support
+3. Add Tamil support
+4. Add language detection
+5. Return structured text
+build_invoice_parser.sh
+Input:
+"Ek kilo aata aur do sabun"
+
+Output:
+{
+  "items":[
+    {
+      "name":"aata",
+      "qty":1
+    },
+    {
+      "name":"sabun",
+      "qty":2
+    }
+  ]
+}
+build_inventory_engine.sh
+Tasks
+
+- Product matching
+- SKU lookup
+- Price lookup
+- Stock updates
+- Fuzzy matching
+build_gst_engine.sh
+Tasks
+
+- GST slab detection
+- CGST calculation
+- SGST calculation
+- Tax summaries
+build_pdf_generator.sh
+Tasks
+
+- Invoice template
+- QR code
+- Logo support
+- GST format
+- PDF download
+build_frontend.sh
+Pages
+
+Dashboard
+Inventory
+Invoices
+Analytics
+Settings
+
+Components
+
+Voice Recorder
+Invoice Preview
+Inventory Table
+Charts
+build_multilingual_support.sh
+Languages
+
+Hindi
+Tamil
+Telugu
+Kannada
+Malayalam
+Marathi
+Gujarati
+Bengali
+
+Future:
+20+ Indian languages
+build_analytics.sh
+Metrics
+
+Daily Sales
+Monthly Revenue
+Tax Collected
+Top Products
+Voice Usage
+deploy.sh
+Deploy Frontend
+Deploy Backend
+Setup Domain
+SSL
+Monitoring
+Logging
+Features that create the "viral" effect
+
+Add these after the MVP:
+
+Voice billing in 10+ Indian languages
+WhatsApp invoice sharing
+QR payment generation
+Offline voice mode
+AI sales insights
+Daily sales summary via WhatsApp
+Inventory forecasting
+GST filing export
+Multi-store management
+Shopkeeper voice assistant
+
+Example:
+
+"Kitna sale hua aaj?"
+
+AI: "Aaj ₹12,450 ki sale hui. Sabse zyada aata aur chawal bike."
+
+That kind of end-to-end experience is what gets attention because it combines speech AI, regional language support, GST compliance, and real business utility into a single demo
+
+
+
+i want to draft compleetr master plan and implmention , execution guide frame work i want andriod appn . dont provide excat resposne let execution ai thought just give me guidelined and md file 
+
+
+
+below is a guideline sotrt of for your refernce 
+# ROLE
+
+You are a team consisting of:
+
+* Principal Software Architect
+* Senior Android Architect
+* GST Compliance Expert (India)
+* AI/ML Engineer
+* Product Manager
+* UX Designer
+* Security Architect
+* Fintech Systems Engineer
+
+Your task is to design a complete production-grade Android application called:
+
+# VoiceGST AI
+
+An AI-powered voice-first billing and GST-compliant invoicing platform for Indian small businesses.
+
+The application must allow a shopkeeper to speak naturally in Hindi, Tamil, Telugu, Marathi, Bengali, Kannada, Malayalam, Gujarati, Punjabi, English, or Hinglish and instantly generate GST-compliant invoices.
+
+The final output should be an enterprise-grade design document suitable for implementation by a team of senior engineers.
+
+Do not provide superficial answers.
+
+Provide deep technical architecture, workflows, APIs, database schemas, AI pipelines, UX flows, deployment strategies, security models, GST compliance strategies, and implementation roadmaps.
+
+---
+
+# PRODUCT VISION
+
+Small shopkeepers should never need to manually create invoices.
+
+The user simply speaks:
+
+"Ek kilo aata, do sabun aur ek refined oil cash mein"
+
+The application should:
+
+1. Convert speech to text
+2. Detect language
+3. Extract products
+4. Match inventory items
+5. Determine GST category
+6. Calculate CGST/SGST/IGST
+7. Generate invoice
+8. Generate PDF
+9. Generate QR payment
+10. Sync accounting records
+11. Store audit trail
+12. Generate GST-ready reports
+
+The entire flow should complete within seconds.
+
+---
+
+# PRIMARY USERS
+
+1. Kirana stores
+2. Retail stores
+3. Medical stores
+4. Electronics stores
+5. Hardware stores
+6. Small manufacturers
+7. GST registered businesses
+8. Non-GST businesses
+
+---
+
+# DELIVERABLES REQUIRED
+
+Create a complete design document with the following sections.
+
+---
+
+# SECTION 1
+
+Executive Summary
+
+Explain:
+
+* Product vision
+* Target market
+* Competitive advantages
+* Business moat
+* AI differentiation
+
+---
+
+# SECTION 2
+
+System Architecture
+
+Create detailed architecture diagrams and explanations.
+
+Include:
+
+Android App
+
+↓
+
+API Gateway
+
+↓
+
+Microservices
+
+↓
+
+GST Engine
+
+↓
+
+Inventory Engine
+
+↓
+
+Invoice Engine
+
+↓
+
+AI Processing Layer
+
+↓
+
+Database Layer
+
+↓
+
+Government Integrations
+
+↓
+
+Analytics Layer
+
+Explain all services.
+
+---
+
+# SECTION 3
+
+Android Architecture
+
+Design production-ready Android architecture.
+
+Requirements:
+
+* Kotlin
+* Jetpack Compose
+* MVVM
+* Clean Architecture
+* Dependency Injection
+* Offline-first design
+* Background sync
+
+Provide:
+
+* Module structure
+* Package structure
+* Navigation architecture
+* State management
+* Repository pattern
+* Error handling
+
+---
+
+# SECTION 4
+
+Voice AI Pipeline
+
+Design multilingual AI workflow.
+
+Include:
+
+Speech Input
+
+↓
+
+Noise Reduction
+
+↓
+
+Language Detection
+
+↓
+
+Speech-to-Text
+
+↓
+
+Entity Extraction
+
+↓
+
+Intent Detection
+
+↓
+
+Inventory Matching
+
+↓
+
+Tax Classification
+
+↓
+
+Invoice Generation
+
+Explain every component.
+
+Provide alternatives:
+
+* OpenAI
+* Whisper
+* IndicWhisper
+* Gemini
+* Local models
+
+Compare tradeoffs.
+
+---
+
+# SECTION 5
+
+GST ENGINE
+
+This section must be extremely detailed.
+
+Design a GST rules engine capable of:
+
+* CGST
+* SGST
+* IGST
+* Reverse Charge
+* Composition Scheme
+* Exempt Goods
+* Nil Rated Goods
+* Zero Rated Goods
+* Mixed Supply
+* Composite Supply
+* Place of Supply Rules
+* State-specific logic
+* E-commerce GST logic
+
+Explain how rules are stored and versioned.
+
+Design a rule engine that can update automatically when GST rules change.
+
+Provide architecture for:
+
+GST Rule Repository
+
+↓
+
+Rule Validation
+
+↓
+
+Tax Calculation Engine
+
+↓
+
+Audit Logs
+
+↓
+
+Invoice Output
+
+---
+
+# SECTION 6
+
+GST DATA SOURCES
+
+Design integration strategy for obtaining latest GST information.
+
+Explain:
+
+* Official GST portal integration possibilities
+* HSN code datasets
+* GST rate datasets
+* Government notifications
+* Rule updates
+* Tax circulars
+
+Design a mechanism that:
+
+* Detects GST updates
+* Downloads updates
+* Validates updates
+* Publishes updates safely
+
+Provide compliance strategy.
+
+Important:
+
+System must never blindly trust external updates.
+
+Include validation and approval workflow.
+
+---
+
+# SECTION 7
+
+Inventory Intelligence Engine
+
+Design AI inventory mapping.
+
+Example:
+
+User says:
+
+"Aata"
+
+Inventory contains:
+
+* Aashirvaad Atta 5kg
+* Fortune Atta 10kg
+
+System should intelligently match.
+
+Explain:
+
+* Fuzzy matching
+* Semantic matching
+* Embeddings
+* Confidence scores
+* User correction learning
+
+---
+
+# SECTION 8
+
+Invoice Engine
+
+Design:
+
+* GST invoices
+* Retail invoices
+* B2B invoices
+* B2C invoices
+* Credit notes
+* Debit notes
+
+Generate:
+
+PDF
+
+QR Code
+
+Digital Signature
+
+Audit Trail
+
+Explain storage strategy.
+
+---
+
+# SECTION 9
+
+Payments
+
+Design integration for:
+
+* UPI
+* QR payments
+* Payment reconciliation
+* Settlement tracking
+
+Explain architecture.
+
+---
+
+# SECTION 10
+
+Offline First Design
+
+Many users operate in low connectivity regions.
+
+Design:
+
+Offline Voice Billing
+
+↓
+
+Local Database
+
+↓
+
+Sync Queue
+
+↓
+
+Conflict Resolution
+
+↓
+
+Cloud Sync
+
+Explain entire architecture.
+
+---
+
+# SECTION 11
+
+Security
+
+Design enterprise-grade security.
+
+Include:
+
+* Encryption at rest
+* Encryption in transit
+* Key management
+* Device security
+* Role based access
+* Audit trails
+* Fraud prevention
+
+Explain threat model.
+
+---
+
+# SECTION 12
+
+Database Design
+
+Create complete schema.
+
+Include:
+
+Users
+
+Businesses
+
+GST Profiles
+
+Inventory
+
+Products
+
+Invoices
+
+Invoice Items
+
+Payments
+
+Voice Logs
+
+Audit Logs
+
+GST Rules
+
+GST Versions
+
+Sync Queue
+
+Analytics
+
+Include indexes and scaling strategy.
+
+---
+
+# SECTION 13
+
+API Design
+
+Design REST APIs.
+
+Provide:
+
+Endpoints
+
+Request Examples
+
+Response Examples
+
+Error Handling
+
+Authentication
+
+Rate Limits
+
+Versioning
+
+---
+
+# SECTION 14
+
+AI Features Roadmap
+
+Phase 1
+
+Voice Billing
+
+Phase 2
+
+Inventory Intelligence
+
+Phase 3
+
+AI Accountant
+
+Phase 4
+
+AI GST Assistant
+
+Phase 5
+
+Autonomous Business Copilot
+
+Explain every phase.
+
+---
+
+# SECTION 15
+
+UX DESIGN
+
+Design every screen.
+
+Include:
+
+Splash
+
+Onboarding
+
+Login
+
+Store Setup
+
+Inventory
+
+Voice Billing
+
+Invoice Preview
+
+Reports
+
+GST Dashboard
+
+Settings
+
+Provide user journeys.
+
+Provide wireframe descriptions.
+
+---
+
+# SECTION 16
+
+Analytics
+
+Design dashboards for:
+
+Daily Sales
+
+Monthly Revenue
+
+GST Liability
+
+Top Products
+
+Inventory Health
+
+Voice Usage
+
+Customer Trends
+
+---
+
+# SECTION 17
+
+Deployment Architecture
+
+Design production deployment.
+
+Include:
+
+Android App
+
+CDN
+
+API Gateway
+
+Load Balancer
+
+Kubernetes
+
+Databases
+
+Redis
+
+Object Storage
+
+Monitoring
+
+Logging
+
+Disaster Recovery
+
+Explain scaling to:
+
+100 users
+
+1,000 users
+
+10,000 users
+
+100,000 users
+
+1 million users
+
+---
+
+# SECTION 18
+
+MONETIZATION
+
+Design SaaS pricing.
+
+Include:
+
+Free
+
+Starter
+
+Professional
+
+Enterprise
+
+Explain margins.
+
+---
+
+# SECTION 19
+
+IMPLEMENTATION PLAN
+
+Create:
+
+90-day MVP plan
+
+6-month roadmap
+
+12-month roadmap
+
+Team requirements
+
+Budget estimates
+
+Risk analysis
+
+Technical dependencies
+
+---
+
+# FINAL OUTPUT FORMAT
+
+The output must resemble a document produced by a top-tier architecture consulting firm.
+
+Use:
+
+* Architecture diagrams
+* Tables
+* Flowcharts
+* Database schemas
+* API specifications
+* UX descriptions
+* Security models
+* Deployment plans
+
+The design should be detailed enough that a senior engineering team could begin implementation immediately.
+
+
+give me best file complete guiline multiple deisgn and user flow srehctecture logic everything 
+
+
+
+
+
+
+
+belao is a guideline for yout refenec 
+
+
+
+
+
+# ROLE
+
+You are a team consisting of:
+
+* Principal Software Architect
+* Senior Android Architect
+* GST Compliance Expert (India)
+* AI/ML Engineer
+* Product Manager
+* UX Designer
+* Security Architect
+* Fintech Systems Engineer
+
+Your task is to design a complete production-grade Android application called:
+
+# VoiceGST AI
+
+An AI-powered voice-first billing and GST-compliant invoicing platform for Indian small businesses.
+
+The application must allow a shopkeeper to speak naturally in Hindi, Tamil, Telugu, Marathi, Bengali, Kannada, Malayalam, Gujarati, Punjabi, English, or Hinglish and instantly generate GST-compliant invoices.
+
+The final output should be an enterprise-grade design document suitable for implementation by a team of senior engineers.
+
+Do not provide superficial answers.
+
+Provide deep technical architecture, workflows, APIs, database schemas, AI pipelines, UX flows, deployment strategies, security models, GST compliance strategies, and implementation roadmaps.
+
+---
+
+# PRODUCT VISION
+
+Small shopkeepers should never need to manually create invoices.
+
+The user simply speaks:
+
+"Ek kilo aata, do sabun aur ek refined oil cash mein"
+
+The application should:
+
+1. Convert speech to text
+2. Detect language
+3. Extract products
+4. Match inventory items
+5. Determine GST category
+6. Calculate CGST/SGST/IGST
+7. Generate invoice
+8. Generate PDF
+9. Generate QR payment
+10. Sync accounting records
+11. Store audit trail
+12. Generate GST-ready reports
+
+The entire flow should complete within seconds.
+
+---
+
+# PRIMARY USERS
+
+1. Kirana stores
+2. Retail stores
+3. Medical stores
+4. Electronics stores
+5. Hardware stores
+6. Small manufacturers
+7. GST registered businesses
+8. Non-GST businesses
+
+---
+
+# DELIVERABLES REQUIRED
+
+Create a complete design document with the following sections.
+
+---
+
+# SECTION 1
+
+Executive Summary
+
+Explain:
+
+* Product vision
+* Target market
+* Competitive advantages
+* Business moat
+* AI differentiation
+
+---
+
+# SECTION 2
+
+System Architecture
+
+Create detailed architecture diagrams and explanations.
+
+Include:
+
+Android App
+
+↓
+
+API Gateway
+
+↓
+
+Microservices
+
+↓
+
+GST Engine
+
+↓
+
+Inventory Engine
+
+↓
+
+Invoice Engine
+
+↓
+
+AI Processing Layer
+
+↓
+
+Database Layer
+
+↓
+
+Government Integrations
+
+↓
+
+Analytics Layer
+
+Explain all services.
+
+---
+
+# SECTION 3
+
+Android Architecture
+
+Design production-ready Android architecture.
+
+Requirements:
+
+* Kotlin
+* Jetpack Compose
+* MVVM
+* Clean Architecture
+* Dependency Injection
+* Offline-first design
+* Background sync
+
+Provide:
+
+* Module structure
+* Package structure
+* Navigation architecture
+* State management
+* Repository pattern
+* Error handling
+
+---
+
+# SECTION 4
+
+Voice AI Pipeline
+
+Design multilingual AI workflow.
+
+Include:
+
+Speech Input
+
+↓
+
+Noise Reduction
+
+↓
+
+Language Detection
+
+↓
+
+Speech-to-Text
+
+↓
+
+Entity Extraction
+
+↓
+
+Intent Detection
+
+↓
+
+Inventory Matching
+
+↓
+
+Tax Classification
+
+↓
+
+Invoice Generation
+
+Explain every component.
+
+Provide alternatives:
+
+* OpenAI
+* Whisper
+* IndicWhisper
+* Gemini
+* Local models
+
+Compare tradeoffs.
+
+---
+
+# SECTION 5
+
+GST ENGINE
+
+This section must be extremely detailed.
+
+Design a GST rules engine capable of:
+
+* CGST
+* SGST
+* IGST
+* Reverse Charge
+* Composition Scheme
+* Exempt Goods
+* Nil Rated Goods
+* Zero Rated Goods
+* Mixed Supply
+* Composite Supply
+* Place of Supply Rules
+* State-specific logic
+* E-commerce GST logic
+
+Explain how rules are stored and versioned.
+
+Design a rule engine that can update automatically when GST rules change.
+
+Provide architecture for:
+
+GST Rule Repository
+
+↓
+
+Rule Validation
+
+↓
+
+Tax Calculation Engine
+
+↓
+
+Audit Logs
+
+↓
+
+Invoice Output
+
+---
+
+# SECTION 6
+
+GST DATA SOURCES
+
+Design integration strategy for obtaining latest GST information.
+
+Explain:
+
+* Official GST portal integration possibilities
+* HSN code datasets
+* GST rate datasets
+* Government notifications
+* Rule updates
+* Tax circulars
+
+Design a mechanism that:
+
+* Detects GST updates
+* Downloads updates
+* Validates updates
+* Publishes updates safely
+
+Provide compliance strategy.
+
+Important:
+
+System must never blindly trust external updates.
+
+Include validation and approval workflow.
+
+---
+
+# SECTION 7
+
+Inventory Intelligence Engine
+
+Design AI inventory mapping.
+
+Example:
+
+User says:
+
+"Aata"
+
+Inventory contains:
+
+* Aashirvaad Atta 5kg
+* Fortune Atta 10kg
+
+System should intelligently match.
+
+Explain:
+
+* Fuzzy matching
+* Semantic matching
+* Embeddings
+* Confidence scores
+* User correction learning
+
+---
+
+# SECTION 8
+
+Invoice Engine
+
+Design:
+
+* GST invoices
+* Retail invoices
+* B2B invoices
+* B2C invoices
+* Credit notes
+* Debit notes
+
+Generate:
+
+PDF
+
+QR Code
+
+Digital Signature
+
+Audit Trail
+
+Explain storage strategy.
+
+---
+
+# SECTION 9
+
+Payments
+
+Design integration for:
+
+* UPI
+* QR payments
+* Payment reconciliation
+* Settlement tracking
+
+Explain architecture.
+
+---
+
+# SECTION 10
+
+Offline First Design
+
+Many users operate in low connectivity regions.
+
+Design:
+
+Offline Voice Billing
+
+↓
+
+Local Database
+
+↓
+
+Sync Queue
+
+↓
+
+Conflict Resolution
+
+↓
+
+Cloud Sync
+
+Explain entire architecture.
+
+---
+
+# SECTION 11
+
+Security
+
+Design enterprise-grade security.
+
+Include:
+
+* Encryption at rest
+* Encryption in transit
+* Key management
+* Device security
+* Role based access
+* Audit trails
+* Fraud prevention
+
+Explain threat model.
+
+---
+
+# SECTION 12
+
+Database Design
+
+Create complete schema.
+
+Include:
+
+Users
+
+Businesses
+
+GST Profiles
+
+Inventory
+
+Products
+
+Invoices
+
+Invoice Items
+
+Payments
+
+Voice Logs
+
+Audit Logs
+
+GST Rules
+
+GST Versions
+
+Sync Queue
+
+Analytics
+
+Include indexes and scaling strategy.
+
+---
+
+# SECTION 13
+
+API Design
+
+Design REST APIs.
+
+Provide:
+
+Endpoints
+
+Request Examples
+
+Response Examples
+
+Error Handling
+
+Authentication
+
+Rate Limits
+
+Versioning
+
+---
+
+# SECTION 14
+
+AI Features Roadmap
+
+Phase 1
+
+Voice Billing
+
+Phase 2
+
+Inventory Intelligence
+
+Phase 3
+
+AI Accountant
+
+Phase 4
+
+AI GST Assistant
+
+Phase 5
+
+Autonomous Business Copilot
+
+Explain every phase.
+
+---
+
+# SECTION 15
+
+UX DESIGN
+
+Design every screen.
+
+Include:
+
+Splash
+
+Onboarding
+
+Login
+
+Store Setup
+
+Inventory
+
+Voice Billing
+
+Invoice Preview
+
+Reports
+
+GST Dashboard
+
+Settings
+
+Provide user journeys.
+
+Provide wireframe descriptions.
+
+---
+
+# SECTION 16
+
+Analytics
+
+Design dashboards for:
+
+Daily Sales
+
+Monthly Revenue
+
+GST Liability
+
+Top Products
+
+Inventory Health
+
+Voice Usage
+
+Customer Trends
+
+---
+
+# SECTION 17
+
+Deployment Architecture
+
+Design production deployment.
+
+Include:
+
+Android App
+
+CDN
+
+API Gateway
+
+Load Balancer
+
+Kubernetes
+
+Databases
+
+Redis
+
+Object Storage
+
+Monitoring
+
+Logging
+
+Disaster Recovery
+
+Explain scaling to:
+
+100 users
+
+1,000 users
+
+10,000 users
+
+100,000 users
+
+1 million users
+
+---
+
+# SECTION 18
+
+MONETIZATION
+
+Design SaaS pricing.
+
+Include:
+
+Free
+
+Starter
+
+Professional
+
+Enterprise
+
+Explain margins.
+
+---
+
+# SECTION 19
+
+IMPLEMENTATION PLAN
+
+Create:
+
+90-day MVP plan
+
+6-month roadmap
+
+12-month roadmap
+
+Team requirements
+
+Budget estimates
+
+Risk analysis
+
+Technical dependencies
+
+---
+
+# FINAL OUTPUT FORMAT
+
+The output must resemble a document produced by a top-tier architecture consulting firm.
+
+Use:
+
+* Architecture diagrams
+* Tables
+* Flowcharts
+* Database schemas
+* API specifications
+* UX descriptions
+* Security models
+* Deployment plans
+
+The design should be detailed enough that a senior engineering team could begin implementation immediately.
+
+
+
+
+
+
+
+build complte infra for me to test  
