@@ -15,10 +15,16 @@
     {"id": "payments-static-upi", "choice": "Static UPI QR", "rejected": "PSP dynamic QR now", "reason": "Offline-safe; PSP needs KYC+internet, Phase 2."}
   ],
   "components": {
-    "backend": {"status": "runnable", "path": "backend/", "stack": ["fastapi", "pydantic"], "endpoints": ["/health", "/v1/voice/extract", "/v1/inventory", "/v1/inventory/match", "/v1/invoices", "/v1/payments/upi-qr"]},
-    "android": {"status": "scaffold", "path": "android/", "stack": ["kotlin", "compose", "hilt", "room", "retrofit", "workmanager"], "modules": [":app", ":domain", ":data", ":core:database", ":core:network", ":gstengine", ":feature:voicebilling"]},
+    "backend": {"status": "runnable", "path": "backend/", "stack": ["fastapi", "pydantic"], "endpoints": ["/health", "/v1/voice/extract", "/v1/inventory", "/v1/inventory/match", "/v1/invoices", "/v1/payments/upi-qr"], "note": "in-memory store; C1 = move to Supabase Postgres"},
+    "android": {"status": "scaffold+stt+preview", "path": "android/", "stack": ["kotlin", "compose", "hilt", "room", "retrofit", "workmanager"], "modules": [":app", ":domain", ":data", ":core:database", ":core:network", ":gstengine", ":feature:voicebilling", ":feature:invoice"], "done": ["real on-device STT (SpeechCapture)", "invoice preview with live GST"]},
     "infra": {"status": "runnable", "path": "infra/", "services": ["postgres+pgvector", "redis", "minio", "backend"]},
-    "ci": {"status": "manual", "note": "pytest job set manual+allow_failure: project has no CI runner enabled yet"}
+    "ci": {"status": "manual", "note": "pytest job manual+allow_failure: no CI runner enabled"},
+    "supabase": {"status": "offered_by_user", "use": "MVP Postgres + auth + storage", "config": ".env.example"}
+  },
+  "audit": {"report": "AUDIT_REPORT.md", "backlog": "MASTER_BACKLOG.md"},
+  "mvp_scope": {
+    "in": ["business setup", "inventory CRUD", "voice billing", "GST CGST/SGST/IGST + HSN + B2B/B2C", "invoice+PDF+share+print", "UPI QR + status", "reports daily/monthly/gst/top", "offline + sync", "security: encryption/JWT/audit"],
+    "out": ["e-invoicing", "e-way bill", "reverse charge", "composite supply", "exports", "multi-branch", "AI accountant", "forecasting", "lending", "copilot", "multi-store", "chatbot", "marketplace"]
   },
   "interfaces": {
     "nlu_extract": "{intent, payment_mode, items:[{raw,qty,unit}], transcript}",
@@ -26,15 +32,14 @@
     "gst_compute": "computeTax(taxable, rate, supplierState, placeOfSupply, scheme, reverseCharge) -> TaxLine(carries rule_version_id)"
   },
   "next_tasks": [
-    {"id": "stt-capture", "desc": "Wire Android SpeechRecognizer/audio upload to ViewModel.onTranscript", "priority": 1},
-    {"id": "backend-postgres", "desc": "Replace in-memory invoice store with Postgres repo + migrations", "priority": 1},
-    {"id": "sync-queue", "desc": "Room<->server idempotent sync via WorkManager", "priority": 2},
-    {"id": "invoice-pdf", "desc": "On-device PDF render + UPI QR + WhatsApp share", "priority": 2},
-    {"id": "auth", "desc": "Phone OTP + JWT + RBAC + SQLCipher/Keystore", "priority": 2},
-    {"id": "llm-nlu", "desc": "Swap NLU stub for IndicWhisper + LLM JSON-mode", "priority": 3},
-    {"id": "embeddings", "desc": "pgvector semantic match + correction learning", "priority": 3},
-    {"id": "analytics", "desc": "Daily/GST rollups, reports, dashboard", "priority": 4},
-    {"id": "ci-runner", "desc": "Enable a CI runner, flip backend-tests off manual", "priority": 4}
+    {"id": "C1-supabase-postgres", "desc": "Replace in-memory store with Supabase Postgres; persist rule_version_id + calc snapshot", "priority": 1},
+    {"id": "C4-pdf-share", "desc": "On-device PDF + WhatsApp share + UPI QR bitmap", "priority": 1},
+    {"id": "C6-business-setup", "desc": "Store + GST profile screens", "priority": 2},
+    {"id": "C7-inventory-ui", "desc": "Inventory CRUD screens", "priority": 2},
+    {"id": "C8-reports", "desc": "Daily/monthly/GST/top-products reports", "priority": 3},
+    {"id": "I1-sync-queue", "desc": "Room<->server idempotent sync via WorkManager", "priority": 3},
+    {"id": "I2-auth", "desc": "Supabase phone OTP + JWT on API", "priority": 3},
+    {"id": "I3-server-stt", "desc": "IndicWhisper/Whisper + LLM extraction behind /v1/voice/extract", "priority": 4}
   ],
   "how_to_run": {
     "backend": "cd infra && docker compose up --build  # http://localhost:8000/docs",
