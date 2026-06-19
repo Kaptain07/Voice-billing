@@ -43,4 +43,5 @@ class VoiceBillingViewModel @Inject constructor(
     }
 
     fun setRecording(on: Boolean) { _state.value = _state.value.copy(recording = on) }
+    fun setError(msg: String) { _state.value = _state.value.copy(error = msg) }
 }
