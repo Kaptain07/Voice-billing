@@ -1,0 +1,44 @@
+{
+  "project": "VoiceGST AI",
+  "goal": "Voice-first, GST-compliant billing for Indian small businesses (Android + backend).",
+  "branch": "docs/voicegst-implement-guide",
+  "merge_request": "!1",
+  "single_branch_policy": true,
+  "docs": ["implementguide.md", "process.md", "MODULES.md", "README.md", "android/README.md"],
+  "decisions": [
+    {"id": "android-native", "choice": "Kotlin + Jetpack Compose (native)", "rejected": "Flutter", "reason": "Voice/STT, secure storage, background sync, offline PDF are native-first; user asked for Android; predictable low-end perf. Revisit via KMP if iOS needed."},
+    {"id": "backend-monolith", "choice": "Modular monolith (FastAPI)", "rejected": "Microservices", "reason": "Small team; split later by load."},
+    {"id": "offline-first", "choice": "Room single source of truth", "reason": "Low-connectivity shops; invoice must work offline."},
+    {"id": "shared-gst-engine", "choice": "Pure engine on client + server", "reason": "Offline==online tax math; legal correctness."},
+    {"id": "gst-rules-versioned", "choice": "Immutable human-approved rule versions", "reason": "Never auto-trust govt data; audit-safe reprints."},
+    {"id": "nlu-stub-first", "choice": "Deterministic NLU stub", "rejected": "Wire LLM/IndicWhisper now", "reason": "No keys/cost during prototype; swap one function later."},
+    {"id": "payments-static-upi", "choice": "Static UPI QR", "rejected": "PSP dynamic QR now", "reason": "Offline-safe; PSP needs KYC+internet, Phase 2."}
+  ],
+  "components": {
+    "backend": {"status": "runnable", "path": "backend/", "stack": ["fastapi", "pydantic"], "endpoints": ["/health", "/v1/voice/extract", "/v1/inventory", "/v1/inventory/match", "/v1/invoices", "/v1/payments/upi-qr"]},
+    "android": {"status": "scaffold", "path": "android/", "stack": ["kotlin", "compose", "hilt", "room", "retrofit", "workmanager"], "modules": [":app", ":domain", ":data", ":core:database", ":core:network", ":gstengine", ":feature:voicebilling"]},
+    "infra": {"status": "runnable", "path": "infra/", "services": ["postgres+pgvector", "redis", "minio", "backend"]},
+    "ci": {"status": "manual", "note": "pytest job set manual+allow_failure: project has no CI runner enabled yet"}
+  },
+  "interfaces": {
+    "nlu_extract": "{intent, payment_mode, items:[{raw,qty,unit}], transcript}",
+    "inventory_match": "{band: auto|suggest|manual, candidates:[{id,name,hsn,rate,gst_rate,score}]}",
+    "gst_compute": "computeTax(taxable, rate, supplierState, placeOfSupply, scheme, reverseCharge) -> TaxLine(carries rule_version_id)"
+  },
+  "next_tasks": [
+    {"id": "stt-capture", "desc": "Wire Android SpeechRecognizer/audio upload to ViewModel.onTranscript", "priority": 1},
+    {"id": "backend-postgres", "desc": "Replace in-memory invoice store with Postgres repo + migrations", "priority": 1},
+    {"id": "sync-queue", "desc": "Room<->server idempotent sync via WorkManager", "priority": 2},
+    {"id": "invoice-pdf", "desc": "On-device PDF render + UPI QR + WhatsApp share", "priority": 2},
+    {"id": "auth", "desc": "Phone OTP + JWT + RBAC + SQLCipher/Keystore", "priority": 2},
+    {"id": "llm-nlu", "desc": "Swap NLU stub for IndicWhisper + LLM JSON-mode", "priority": 3},
+    {"id": "embeddings", "desc": "pgvector semantic match + correction learning", "priority": 3},
+    {"id": "analytics", "desc": "Daily/GST rollups, reports, dashboard", "priority": 4},
+    {"id": "ci-runner", "desc": "Enable a CI runner, flip backend-tests off manual", "priority": 4}
+  ],
+  "how_to_run": {
+    "backend": "cd infra && docker compose up --build  # http://localhost:8000/docs",
+    "backend_tests": "bash skills/build_backend.sh",
+    "android": "open android/ in Android Studio, sync, run :app (emulator hits backend at 10.0.2.2:8000)"
+  }
+}
