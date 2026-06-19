@@ -1,22 +1,24 @@
-"""Invoice endpoint — wires GST engine + (optionally) inventory match.
+"""Invoice endpoint — persists to Postgres (Supabase) via SQLAlchemy (C1).
 
-In-memory store for the MVP scaffold. Replace `_STORE` with Postgres per
-implementguide.md §12 without changing the request/response contract.
+Idempotent by client_uuid (offline-safe). Every invoice stores rule_version_id +
+a calc snapshot for permanent reproducibility.
 """
 from __future__ import annotations
 
+import datetime as dt
 from decimal import Decimal
 from typing import List, Optional
 
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field
+from sqlalchemy import func, select
+from sqlalchemy.orm import Session
 
+from app.db import get_db
 from app.gstengine import compute_tax, GstScheme
+from app.models import Invoice, InvoiceItem, Payment
 
 router = APIRouter()
-
-_STORE: dict[str, dict] = {}
-_SEQ = {"n": 0}
 
 
 class ItemIn(BaseModel):
@@ -29,22 +31,46 @@ class ItemIn(BaseModel):
 
 class InvoiceIn(BaseModel):
     client_uuid: str
+    business_id: int = 1
     supplier_state: str = "KA"
     place_of_supply: str = "KA"
     scheme: GstScheme = GstScheme.REGULAR
     reverse_charge: bool = False
+    type: str = "B2C"
     buyer_name: Optional[str] = None
     buyer_gstin: Optional[str] = None
     items: List[ItemIn] = Field(min_length=1)
 
 
-@router.post("")
-def create_invoice(body: InvoiceIn):
-    # idempotency by client_uuid (offline-safe, implementguide.md §10)
-    if body.client_uuid in _STORE:
-        return _STORE[body.client_uuid]
+def _serialize(inv: Invoice) -> dict:
+    return {
+        "id": inv.id,
+        "invoice_no": inv.invoice_no,
+        "client_uuid": inv.client_uuid,
+        "type": inv.type,
+        "buyer_name": inv.buyer_name,
+        "buyer_gstin": inv.buyer_gstin,
+        "subtotal": float(inv.subtotal),
+        "total_cgst": float(inv.total_cgst),
+        "total_sgst": float(inv.total_sgst),
+        "total_igst": float(inv.total_igst),
+        "grand_total": float(inv.grand_total),
+        "rule_version_id": inv.rule_version_id,
+        "payment_status": inv.payment_status,
+        "items": inv.calc_snapshot.get("lines", []),
+    }
 
-    lines, sub, c, s, ig, cs = [], Decimal("0"), Decimal("0"), Decimal("0"), Decimal("0"), Decimal("0")
+
+@router.post("")
+def create_invoice(body: InvoiceIn, db: Session = Depends(get_db)):
+    # idempotency: return existing invoice for this client_uuid
+    existing = db.scalar(select(Invoice).where(Invoice.client_uuid == body.client_uuid))
+    if existing:
+        return _serialize(existing)
+
+    lines = []
+    sub = c = s = ig = Decimal("0")
+    rule_version = None
     for it in body.items:
         taxable = Decimal(str(it.rate)) * Decimal(str(it.qty))
         try:
@@ -52,36 +78,60 @@ def create_invoice(body: InvoiceIn):
                              body.place_of_supply, body.scheme, body.reverse_charge)
         except ValueError as e:
             raise HTTPException(status_code=422, detail=str(e))
-        sub += tl.taxable; c += tl.cgst; s += tl.sgst; ig += tl.igst; cs += tl.cess
+        rule_version = tl.rule_version_id
+        sub += tl.taxable; c += tl.cgst; s += tl.sgst; ig += tl.igst
         lines.append({
             "name": it.name, "hsn": it.hsn, "qty": it.qty, "rate": it.rate,
             "taxable": float(tl.taxable), "cgst": float(tl.cgst), "sgst": float(tl.sgst),
-            "igst": float(tl.igst), "cess": float(tl.cess), "gst_rate": float(tl.rate),
-            "total": float(tl.total), "rule_version_id": tl.rule_version_id,
+            "igst": float(tl.igst), "gst_rate": float(tl.rate), "total": float(tl.total),
         })
 
-    grand = sub + c + s + ig + cs
-    _SEQ["n"] += 1
-    inv = {
-        "id": _SEQ["n"],
-        "invoice_no": f"INV-2026-{_SEQ['n']:04d}",
-        "buyer_name": body.buyer_name,
-        "buyer_gstin": body.buyer_gstin,
-        "items": lines,
-        "subtotal": float(sub),
-        "total_cgst": float(c), "total_sgst": float(s),
-        "total_igst": float(ig), "total_cess": float(cs),
-        "grand_total": float(grand),
-        "reverse_charge": body.reverse_charge,
-        "payment_status": "PENDING",
-        "client_uuid": body.client_uuid,
-    }
-    _STORE[body.client_uuid] = inv
-    return inv
+    grand = sub + c + s + ig
+
+    # gap-free per-business sequence
+    count = db.scalar(select(func.count(Invoice.id)).where(Invoice.business_id == body.business_id)) or 0
+    invoice_no = f"INV-{dt.datetime.utcnow().year}-{count + 1:04d}"
+
+    inv = Invoice(
+        business_id=body.business_id, client_uuid=body.client_uuid, invoice_no=invoice_no,
+        type=body.type, buyer_name=body.buyer_name, buyer_gstin=body.buyer_gstin,
+        subtotal=sub, total_cgst=c, total_sgst=s, total_igst=ig, grand_total=grand,
+        rule_version_id=rule_version or "gstv-2026-01",
+        calc_snapshot={"lines": lines, "supplier_state": body.supplier_state,
+                       "place_of_supply": body.place_of_supply, "scheme": body.scheme.value},
+        payment_status="PENDING",
+    )
+    for ln in lines:
+        inv.items.append(InvoiceItem(
+            name=ln["name"], hsn=ln["hsn"], qty=ln["qty"], rate=ln["rate"],
+            taxable=ln["taxable"], cgst=ln["cgst"], sgst=ln["sgst"], igst=ln["igst"],
+            gst_rate=ln["gst_rate"]))
+    db.add(inv)
+    db.add(Payment(invoice=inv, method="UPI", amount=grand, status="PENDING")) if False else None
+    db.commit()
+    db.refresh(inv)
+    return _serialize(inv)
 
 
 @router.get("/{client_uuid}")
-def get_invoice(client_uuid: str):
-    if client_uuid not in _STORE:
+def get_invoice(client_uuid: str, db: Session = Depends(get_db)):
+    inv = db.scalar(select(Invoice).where(Invoice.client_uuid == client_uuid))
+    if not inv:
         raise HTTPException(status_code=404, detail="invoice not found")
-    return _STORE[client_uuid]
+    return _serialize(inv)
+
+
+class PaymentStatusIn(BaseModel):
+    status: str  # PENDING | PARTIAL | PAID
+
+
+@router.post("/{client_uuid}/payment")
+def set_payment_status(client_uuid: str, body: PaymentStatusIn, db: Session = Depends(get_db)):
+    inv = db.scalar(select(Invoice).where(Invoice.client_uuid == client_uuid))
+    if not inv:
+        raise HTTPException(status_code=404, detail="invoice not found")
+    if body.status not in ("PENDING", "PARTIAL", "PAID"):
+        raise HTTPException(status_code=422, detail="invalid status")
+    inv.payment_status = body.status
+    db.commit()
+    return {"client_uuid": client_uuid, "payment_status": inv.payment_status}

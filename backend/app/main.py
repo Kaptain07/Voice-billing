@@ -20,6 +20,12 @@ app.include_router(invoices.router, prefix="/v1/invoices", tags=["invoices"])
 app.include_router(payments.router, prefix="/v1/payments", tags=["payments"])
 
 
+@app.on_event("startup")
+def _startup():
+    from app.db import init_db
+    init_db()
+
+
 @app.get("/")
 def root():
     return {"service": "voicegst-ai", "status": "ok", "docs": "/docs"}
